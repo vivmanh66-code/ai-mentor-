@@ -1,0 +1,2843 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Taiwan Study &amp; Career Mentor</title>
+
+
+
+    <style>
+
+        :root {
+
+            --primary: #168653;
+
+            --primary-dark: #106b40;
+
+            --bg-page: #f4f8f4;
+
+            --bg-soft: #f0f8f1;
+
+            --border: #dce9df;
+
+            --text: #333;
+
+            --danger: #b83232;
+
+            --warn: #d69b43;
+
+        }
+
+
+
+        * { box-sizing: border-box; }
+
+
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background-color: var(--bg-page);
+
+            color: var(--text);
+
+            line-height: 1.6;
+
+        }
+
+
+
+        header {
+
+            background-color: var(--primary);
+
+            color: #fff;
+
+            padding: 24px 16px;
+
+            text-align: center;
+
+        }
+
+
+
+        header h1 { margin: 0 0 8px; font-size: 26px; }
+
+        header p { margin: 4px 0; font-size: 14px; }
+
+
+
+        .language { margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+
+
+        nav.top-nav {
+
+            background: #fff;
+
+            padding: 12px;
+
+            text-align: center;
+
+            border-bottom: 1px solid var(--border);
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 20;
+
+        }
+
+
+
+        nav.top-nav a {
+
+            color: var(--primary);
+
+            text-decoration: none;
+
+            margin: 0 10px;
+
+            font-weight: bold;
+
+        }
+
+
+
+        .main-menu {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            padding: 12px 16px;
+
+            background: var(--bg-soft);
+
+            justify-content: center;
+
+        }
+
+
+
+        .container {
+
+            max-width: 1060px;
+
+            margin: 0 auto;
+
+            padding: 20px 16px;
+
+        }
+
+
+
+        section, .panel {
+
+            background: #fff;
+
+            border: 1px solid var(--border);
+
+            border-radius: 14px;
+
+            padding: 22px;
+
+            margin: 18px 0;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+
+            scroll-margin-top: 70px;
+
+        }
+
+
+
+        h2 { color: var(--primary); margin-top: 0; }
+
+        h3 { color: var(--primary-dark); }
+
+
+
+        button {
+
+            background-color: var(--primary);
+
+            color: #fff;
+
+            border: none;
+
+            padding: 10px 16px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+        }
+
+
+
+        button:hover { background-color: var(--primary-dark); }
+
+        button.danger { background-color: var(--danger); }
+
+        button.secondary { background-color: #e4f2e7; color: var(--primary-dark); }
+
+
+
+        input, select, textarea {
+
+            width: 100%;
+
+            padding: 11px 12px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            margin-top: 6px;
+
+            font-family: inherit;
+
+        }
+
+
+
+        textarea { min-height: 110px; }
+
+
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+        .flex-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+
+
+        .card {
+
+            background: #fff;
+
+            border: 1px solid var(--border);
+
+            border-radius: 12px;
+
+            padding: 16px;
+
+            text-align: center;
+
+        }
+
+
+
+        .card .icon { font-size: 30px; }
+
+
+
+        .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0; }
+
+        .stat-card { background: var(--bg-soft); border-radius: 10px; padding: 14px; text-align: center; }
+
+        .stat-card p { margin: 0; font-size: 13px; color: #555; }
+
+        .stat-card strong { font-size: 24px; color: var(--primary); }
+
+
+
+        .chat-messages {
+
+            min-height: 220px;
+
+            max-height: 400px;
+
+            overflow-y: auto;
+
+            padding: 12px;
+
+            background: #fafdfb;
+
+            border: 1px solid var(--border);
+
+            border-radius: 10px;
+
+            margin: 12px 0;
+
+        }
+
+
+
+        .user-message { text-align: right; margin: 10px 0; }
+
+        .ai-message { text-align: left; margin: 10px 0; }
+
+        .message-content {
+
+            display: inline-block;
+
+            max-width: 85%;
+
+            padding: 10px 14px;
+
+            border-radius: 12px;
+
+            background: #e9f5ec;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .user-message .message-content { background: var(--primary); color: #fff; }
+
+
+
+        .item-card {
+
+            background: #fff;
+
+            border: 1px solid var(--border);
+
+            border-left: 4px solid var(--primary);
+
+            border-radius: 10px;
+
+            padding: 14px;
+
+            margin: 10px 0;
+
+            overflow-wrap: anywhere;
+
+        }
+
+
+
+        .item-card.warn { border-left-color: var(--warn); }
+
+        .item-card.danger { border-left-color: var(--danger); }
+
+
+
+        .diff-added { background: #c8f7d2; color: #176b35; padding: 2px 4px; border-radius: 3px; }
+
+        .diff-removed { background: #ffd6d6; color: #a52222; padding: 2px 4px; border-radius: 3px; text-decoration: line-through; }
+
+
+
+        .upload-box { border: 2px dashed var(--primary); border-radius: 10px; padding: 16px; background: #fafdfb; margin: 12px 0; }
+
+        .pre-wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+        .status-text { font-weight: bold; color: var(--primary-dark); min-height: 20px; }
+
+
+
+        footer {
+
+            background: var(--primary);
+
+            color: #fff;
+
+            text-align: center;
+
+            padding: 20px;
+
+            margin-top: 32px;
+
+        }
+
+
+
+        @media (max-width: 700px) {
+
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+
+        }
+
+    </style>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1 id="appTitle">🌿 AI Taiwan Mentor</h1>
+
+        <p id="appSubtitleZh">你的台灣留學與生活智慧助手</p>
+
+        <p id="appSubtitleEn">Your Smart Taiwan Study &amp; Life Assistant</p>
+
+        <div class="language">
+
+            <button onclick="changeLanguage('vi')">🇻🇳 VI</button>
+
+            <button onclick="changeLanguage('zh')">🇹🇼 中文</button>
+
+            <button onclick="changeLanguage('en')">🇬🇧 EN</button>
+
+            <button id="adminMenuButton" onclick="scrollToId('law-admin')" style="display:none;">⚙️ Quản trị hệ thống</button>
+
+        </div>
+
+    </header>
+
+
+
+    <nav class="top-nav">
+
+        <a href="#home">首頁</a>
+
+        <a href="#services">服務功能</a>
+
+        <a href="#chat">AI 助手</a>
+
+        <a href="#labor-search">法規查詢</a>
+
+        <a href="#contract-analysis">合約分析</a>
+
+        <a href="#user-center">個人中心</a>
+
+    </nav>
+
+
+
+    <nav class="main-menu">
+
+        <button onclick="scrollToId('chat')">🤖 AI 問答</button>
+
+        <button onclick="scrollToId('labor-search')">⚖️ 勞動法規</button>
+
+        <button onclick="scrollToId('translator')">🌏 翻譯小幫手</button>
+
+        <button onclick="scrollToId('interview')">🎤 AI 面試</button>
+
+        <button onclick="scrollToId('contract-analysis')">📄 合約分析</button>
+
+        <button onclick="scrollToId('law-ai')">📚 RAG 法律問答</button>
+
+        <button onclick="scrollToId('user-center')">👤 個人中心</button>
+
+    </nav>
+
+
+
+    <main class="container">
+
+        <!-- 1. TÀI KHOẢN & CHÀO MỪNG -->
+
+        <section id="home">
+
+            <h2 id="welcomeTitle">Chào mừng bạn đến với AI Taiwan Study &amp; Career Mentor</h2>
+
+            <p id="welcomeText">Trợ lý thông minh hỗ trợ du học sinh tại Đài Loan trong học tập, công việc và cuộc sống.</p>
+
+            <div class="flex-row">
+
+                <button onclick="scrollToId('chat')">Khám phá ngay</button>
+
+                <button class="secondary" onclick="scrollToId('login-section')">Đăng nhập / Đăng ký</button>
+
+            </div>
+
+        </section>
+
+
+
+        <section id="login-section">
+
+            <h2>👤 Tài khoản người dùng</h2>
+
+            <div class="grid-2">
+
+                <div>
+
+                    <label>Họ và tên / 姓名 (khi đăng ký)</label>
+
+                    <input type="text" id="registerName" placeholder="Nhập họ và tên">
+
+                </div>
+
+                <div>
+
+                    <label>Email</label>
+
+                    <input type="email" id="authEmail" placeholder="example@gmail.com">
+
+                </div>
+
+                <div>
+
+                    <label>Mật khẩu / 密碼</label>
+
+                    <input type="password" id="authPassword" placeholder="Nhập mật khẩu">
+
+                </div>
+
+            </div>
+
+            <div class="flex-row" style="margin-top:12px;">
+
+                <button onclick="registerUser()">Đăng ký 註冊</button>
+
+                <button onclick="loginUser()">Đăng nhập 登入</button>
+
+                <button class="secondary" onclick="logoutUser()">Đăng xuất</button>
+
+            </div>
+
+            <p id="authMessage" class="status-text"></p>
+
+        </section>
+
+
+
+        <!-- 2. DỊCH VỤ CHÍNH -->
+
+        <section id="services">
+
+            <h2 id="servicesTitle">🌱 服務功能</h2>
+
+            <div class="grid-3">
+
+                <div class="card"><div class="icon">🤖</div><h3>AI 智慧問答</h3><p>Giải đáp thắc mắc về cuộc sống tại Đài Loan.</p><button onclick="scrollToId('chat')">Truy cập</button></div>
+
+                <div class="card"><div class="icon">⚖️</div><h3>法規小幫手</h3><p>Tra cứu luật lao động và luật giao thông.</p><button onclick="scrollToId('labor-search')">Truy cập</button></div>
+
+                <div class="card"><div class="icon">📄</div><h3>合約文件分析</h3><p>Hỗ trợ đọc và phân tích hợp đồng lao động.</p><button onclick="scrollToId('contract-analysis')">Truy cập</button></div>
+
+                <div class="card"><div class="icon">🌏</div><h3>越中翻譯</h3><p>Dịch giao tiếp hàng ngày, công việc, hành chính.</p><button onclick="scrollToId('translator')">Truy cập</button></div>
+
+                <div class="card"><div class="icon">🎤</div><h3>AI 面試練習</h3><p>Luyện phỏng vấn tiếng Trung theo vị trí.</p><button onclick="scrollToId('interview')">Truy cập</button></div>
+
+                <div class="card"><div class="icon">👤</div><h3>個人中心</h3><p>Quản lý hồ sơ, lưu luật, lịch sử tư vấn.</p><button onclick="openUserCenter()">Truy cập</button></div>
+
+            </div>
+
+        </section>
+
+
+
+        
+
+        <section id="chat">
+
+            <h2 id="chatTitle">🤖 AI 智慧助手</h2>
+
+            <p id="chatDescription">Bạn có câu hỏi gì về cuộc sống tại Đài Loan?</p>
+
+            <div class="flex-row">
+
+                <button onclick="newConversation()">+ Cuộc trò chuyện mới</button>
+
+                <button class="secondary" onclick="loadConversations()">Tải danh sách hội thoại</button>
+
+                <button class="secondary" onclick="loadChatHistory()">Tải lịch sử tin nhắn</button>
+
+            </div>
+
+            <div id="conversationList" class="flex-row" style="margin-top:10px;"></div>
+
+
+
+            <div id="chatMessages" class="chat-messages">
+
+                <div class="ai-message"><div class="message-content">Xin chào! Bạn cần mình hỗ trợ điều gì?</div></div>
+
+            </div>
+
+
+
+            <div class="flex-row">
+
+                <input type="text" id="userQuestion" placeholder="Nhập câu hỏi của bạn..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+
+                <button onclick="sendChatMessage()">Gửi ➤</button>
+
+            </div>
+
+        </section>
+
+
+
+        
+
+        <section id="translator">
+
+            <h2>🌏 越南語－繁體中文翻譯</h2>
+
+            <div class="flex-row">
+
+                <strong id="sourceLanguage">越南語</strong>
+
+                <button class="secondary" onclick="switchLanguage()">⇄</button>
+
+                <strong id="targetLanguage">繁體中文</strong>
+
+            </div>
+
+            <label for="translationStyle">翻譯風格：</label>
+
+            <select id="translationStyle">
+
+                <option value="natural">自然日常</option>
+
+                <option value="polite">禮貌客氣（老師）</option>
+
+                <option value="work">工作溝通（主管、老闆）</option>
+
+                <option value="formal">正式書面（政府機關）</option>
+
+                <option value="friendly">親切朋友</option>
+
+            </select>
+
+            <textarea id="translateInput" placeholder="請輸入想翻譯的內容..."></textarea>
+
+            <div class="flex-row" style="margin-top:10px;">
+
+                <button onclick="translateText()">開始翻譯</button>
+
+                <button class="secondary" onclick="clearTranslation()">清除</button>
+
+            </div>
+
+            <div class="item-card pre-wrap" id="translateOutput">翻譯結果將顯示在這裡。</div>
+
+        </section>
+
+
+
+        <section id="interview">
+
+            <h2>🎤 AI 面試練習</h2>
+
+            <label for="jobPosition">選擇應徵職位：</label>
+
+            <select id="jobPosition">
+
+                <option value="餐飲服務人員">餐飲服務人員 – Nhân viên nhà hàng</option>
+
+                <option value="門市人員">門市人員 – Nhân viên cửa hàng</option>
+
+                <option value="行政助理">行政助理 – Trợ lý hành chính</option>
+
+                <option value="電子工程助理">電子工程助理 – Trợ lý kỹ thuật điện tử</option>
+
+                <option value="工讀生">工讀生 – Nhân viên bán thời gian</option>
+
+            </select>
+
+            <button onclick="startInterview()" style="margin-top:10px;">開始面試</button>
+
+            <div id="interviewQuestion" class="item-card pre-wrap">面試問題將顯示在這裡。</div>
+
+            <textarea id="interviewAnswer" placeholder="請用中文回答面試問題..."></textarea>
+
+            <button onclick="checkInterviewAnswer()" style="margin-top:10px;">AI 幫我修改回答</button>
+
+            <div id="interviewFeedback" class="item-card pre-wrap">AI 的建議將顯示在這裡。</div>
+
+        </section>
+
+
+
+       
+
+        <section id="contract-analysis">
+
+            <h2>📄 AI 合約分析</h2>
+
+            <div class="upload-box">
+
+                <label for="contractFile">選擇合約檔案（PDF / PNG / JPG，最大 10MB）</label>
+
+                <input type="file" id="contractFile" accept=".pdf,.png,.jpg,.jpeg">
+
+                <p id="fileName">尚未選擇檔案</p>
+
+                <div class="flex-row">
+
+                    <button onclick="uploadContract()">📤 上傳合約</button>
+
+                    <button onclick="readContractPDF()">📖 讀取 PDF</button>
+
+                    <button onclick="readContractImage()">🔍 OCR 辨識圖片</button>
+
+                </div>
+
+                <p id="contractFileStatus" class="status-text"></p>
+
+            </div>
+
+            <label for="contractText">合約內容：</label>
+
+            <textarea id="contractText" placeholder="貼上合約內容或由 PDF/OCR 自動填入..."></textarea>
+
+            <button onclick="analyzeContract()" style="margin-top:10px;">🤖 AI 分析合約</button>
+
+            <div id="contractResult" class="item-card pre-wrap">分析結果將顯示在這裡。</div>
+
+        </section>
+
+
+
+        
+
+        <section id="labor-search">
+
+            <h2>⚖️ 台灣勞動法規查詢</h2>
+
+            <div class="flex-row">
+
+                <input type="text" id="lawKeyword" placeholder="例如：加班費、工資、休假">
+
+                <button onclick="searchLaborLaw()">查詢</button>
+
+            </div>
+
+            <div id="lawResult"></div>
+
+
+
+            <hr style="margin:20px 0;">
+
+            <h3>🔍 多語系法規搜尋（越/中）</h3>
+
+            <div class="flex-row">
+
+                <input type="text" id="lawSearchInput" placeholder="輸入越南文或中文關鍵字...">
+
+                <button onclick="searchLawMultilingual()">搜尋法律</button>
+
+            </div>
+
+            <div id="lawSearchResult"></div>
+
+
+
+            <hr style="margin:20px 0;">
+
+            <h3>📚 分類搜尋與列表</h3>
+
+            <div class="flex-row">
+
+                <select id="lawCategory">
+
+                    <option value="all">全部分類</option>
+
+                    <option value="salary">薪資與工資 – Tiền lương</option>
+
+                    <option value="overtime">加班與工時 – Tăng ca</option>
+
+                    <option value="leave">休假與請假 – Nghỉ phép</option>
+
+                    <option value="insurance">保險 – Bảo hiểm</option>
+
+                    <option value="contract">勞動契約 – Hợp đồng</option>
+
+                </select>
+
+                <button onclick="filterLawCategory()">搜尋分類</button>
+
+                <button class="secondary" onclick="loadLawDocuments()">Tải dữ liệu luật</button>
+
+            </div>
+
+            <div id="categoryResult"></div>
+
+
+
+            <div id="law-detail-section" style="display:none; margin-top:16px;">
+
+                <button class="secondary" onclick="closeLawDetail()">← 返回</button>
+
+                <h3 id="detailLawName"></h3>
+
+                <p><strong id="detailArticleNumber"></strong> — <span id="detailTitle"></span></p>
+
+                <div id="detailLawContent" class="item-card pre-wrap"></div>
+
+                <p>生效日期：<span id="detailEffectiveDate"></span> | 最後驗證：<span id="detailVerifiedDate"></span></p>
+
+                <a id="detailSourceUrl" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">查看官方法律來源</a>
+
+                <div class="flex-row" style="margin-top:12px;">
+
+                    <button onclick="saveCurrentLaw()">⭐ 收藏此法律</button>
+
+                    <button class="secondary" onclick="shareCurrentLaw()">📤 分享</button>
+
+                    <button class="secondary" onclick="copyCurrentLaw()">📋 複製</button>
+
+                </div>
+
+                <p id="shareLawStatus" class="status-text"></p>
+
+            </div>
+
+        </section>
+
+
+
+        <section id="labor-faq">
+
+            <h2>📚 勞動問題分類 FAQ</h2>
+
+            <div class="flex-row">
+
+                <button class="secondary" onclick="filterFAQ('all')">全部</button>
+
+                <button class="secondary" onclick="filterFAQ('salary')">💰 薪資</button>
+
+                <button class="secondary" onclick="filterFAQ('overtime')">⏰ 加班</button>
+
+                <button class="secondary" onclick="filterFAQ('leave')">🏖️ 休假</button>
+
+                <button class="secondary" onclick="filterFAQ('student')">🎓 學生權益</button>
+
+            </div>
+
+            <div id="faqContainer"></div>
+
+        </section>
+
+
+
+        <section id="law-ai">
+
+            <h2>🤖 AI 法律諮詢助手 (RAG)</h2>
+
+            <textarea id="lawQuestion" placeholder="請輸入您的法律問題（越文或繁中）..."></textarea>
+
+            <div class="flex-row" style="margin-top:10px;">
+
+                <button onclick="askLawAI()">AI 查詢法律</button>
+
+                <button class="secondary" onclick="askLawRAG()">RAG 諮詢並存紀錄</button>
+
+            </div>
+
+            <div id="lawAIResult" class="item-card pre-wrap"></div>
+
+            <div id="lawSourceList"></div>
+
+        </section>
+
+
+
+        <section id="consultation-history">
+
+            <h2>🕘 法律諮詢紀錄</h2>
+
+            <input type="text" id="historySearch" placeholder="搜尋過去的問題..." oninput="searchLawHistory()">
+
+            <button onclick="loadLawHistory()" style="margin-top:10px;">重新載入</button>
+
+            <div id="lawHistoryList">尚無歷史紀錄</div>
+
+            <div id="historyDetail"></div>
+
+        </section>
+
+
+
+       
+
+        <section id="user-center">
+
+            <h2>👤 個人中心</h2>
+
+            <div id="profileBox" class="item-card">
+
+                <p><strong>姓名：</strong><span id="profileName">未登入</span></p>
+
+                <p><strong>Email：</strong><span id="profileEmail">-</span></p>
+
+                <div class="flex-row">
+
+                    <input type="text" id="editProfileName" placeholder="輸入新姓名" style="max-width:260px;">
+
+                    <button onclick="updateUserProfile()">儲存資料</button>
+
+                </div>
+
+                <p id="editProfileStatus" class="status-text"></p>
+
+            </div>
+
+
+
+            <div class="stat-grid">
+
+                <div class="stat-card"><p>收藏法律</p><strong id="savedLawCount">0</strong></div>
+
+                <div class="stat-card"><p>搜尋紀錄</p><strong id="searchHistoryCount">0</strong></div>
+
+                <div class="stat-card"><p>AI 諮詢次數</p><strong id="consultationCount">0</strong></div>
+
+            </div>
+
+
+
+            <div class="flex-row">
+
+                <button onclick="loadSavedLaws()">⭐ 我的收藏</button>
+
+                <button class="secondary" onclick="loadLawSearchHistory()">🕘 搜尋紀錄</button>
+
+                <button class="secondary" onclick="loadLoginHistory()">📋 登入紀錄</button>
+
+                <button class="danger" onclick="deleteLoginHistory()">🗑️ 刪除登入紀錄</button>
+
+            </div>
+
+            <p id="userCenterStatus" class="status-text"></p>
+
+
+
+            <div id="savedLawList"></div>
+
+            <div id="lawSearchHistoryList"></div>
+
+            <div id="loginHistoryList"></div>
+
+        </section>
+
+
+
+        <section id="account-security-section">
+
+            <h2>🛡️ 帳號安全與密碼管理</h2>
+
+            <p>狀態：<strong id="accountLoginStatus">正在檢查...</strong> | Email：<span id="securityEmail">-</span></p>
+
+            <div class="flex-row">
+
+                <button onclick="checkAccountSecurity()">🔍 檢查狀態</button>
+
+                <button class="secondary" onclick="logoutCurrentDevice()">🚪 登出目前裝置</button>
+
+                <button class="danger" onclick="logoutAllDevices()">🔒 登出所有裝置</button>
+
+            </div>
+
+            <p id="securityMessage" class="status-text"></p>
+
+
+
+            <hr style="margin:18px 0;">
+
+            <div class="grid-2">
+
+                <div>
+
+                    <h3>🔐 修改密碼</h3>
+
+                    <input type="password" id="newPassword" placeholder="新密碼（至少 8 字元）">
+
+                    <input type="password" id="confirmPassword" placeholder="再次輸入新密碼">
+
+                    <button onclick="changeUserPassword()" style="margin-top:10px;">更新密碼</button>
+
+                    <p id="passwordStatus" class="status-text"></p>
+
+                </div>
+
+                <div>
+
+                    <h3>🔑 忘記密碼</h3>
+
+                    <input type="email" id="forgotPasswordEmail" placeholder="輸入註冊 Email">
+
+                    <button onclick="sendResetEmail()" style="margin-top:10px;">發送重設信</button>
+
+                    <p id="forgotPasswordStatus" class="status-text"></p>
+
+                </div>
+
+            </div>
+
+
+
+            <div id="reset-new-password-section" style="display:none; margin-top:16px;">
+
+                <h3>設定新密碼（Recovery）</h3>
+
+                <input type="password" id="resetNewPassword" placeholder="新密碼">
+
+                <input type="password" id="resetConfirmPassword" placeholder="確認新密碼">
+
+                <button onclick="saveResetPassword()" style="margin-top:10px;">確認修改</button>
+
+                <p id="resetPasswordStatus" class="status-text"></p>
+
+            </div>
+
+        </section>
+
+
+
+        <section id="account-requests-section">
+
+            <h2>⚠️ 停用 / 刪除帳號申請</h2>
+
+            <div class="grid-2">
+
+                <div>
+
+                    <h3>停用帳號</h3>
+
+                    <select id="deactivationReason">
+
+                        <option value="">請選擇原因</option>
+
+                        <option value="不再使用平台">不再使用平台</option>
+
+                        <option value="隱私考量">隱私考量</option>
+
+                        <option value="其他原因">其他原因</option>
+
+                    </select>
+
+                    <textarea id="deactivationDetails" placeholder="補充說明（選填）"></textarea>
+
+                    <label><input type="checkbox" id="deactivationConfirm" style="width:auto;"> 確認提交停用申請</label>
+
+                    <button class="danger" onclick="submitDeactivationRequest()" style="margin-top:8px;">提交停用申請</button>
+
+                    <p id="deactivationStatus" class="status-text"></p>
+
+                </div>
+
+                <div>
+
+                    <h3>刪除帳號</h3>
+
+                    <select id="deletionReason">
+
+                        <option value="">請選擇原因</option>
+
+                        <option value="不再使用平台">不再使用平台</option>
+
+                        <option value="隱私考量">隱私考量</option>
+
+                        <option value="其他原因">其他原因</option>
+
+                    </select>
+
+                    <textarea id="deletionDetails" placeholder="補充說明（選填）"></textarea>
+
+                    <label><input type="checkbox" id="deletionConfirm" style="width:auto;"> 了解可能永久刪除資料</label>
+
+                    <button class="danger" onclick="submitAccountDeletion()" style="margin-top:8px;">提交刪除申請</button>
+
+                    <p id="deletionStatus" class="status-text"></p>
+
+                </div>
+
+            </div>
+
+            <button class="secondary" onclick="loadDeletionStatus()" style="margin-top:12px;">📋 查看刪除申請進度</button>
+
+            <div id="deletionStatusList"></div>
+
+        
+
+        <section id="law-admin">
+
+            <h2>⚖️ Law Admin &amp; System Monitor</h2>
+
+            <div class="flex-row">
+
+                <button onclick="loadLawAdminDashboard()">🔄 儀表板</button>
+
+                <button class="secondary" onclick="loadLawUpdateDashboard()">📊 更新統計</button>
+
+                <button class="secondary" onclick="loadLawMonitoring()">🔍 監控法規</button>
+
+                <button class="secondary" onclick="loadSyncLogs()">📋 同步紀錄</button>
+
+                <button class="secondary" onclick="loadVerificationHistory()">驗證紀錄</button>
+
+                <button class="secondary" onclick="checkMyPermission()">🔐 檢查權限</button>
+
+                <button class="secondary" onclick="loadAdminRoles()">👑 管理員列表</button>
+
+                <button class="secondary" onclick="loadAccountRequests()">🛡️ 帳號申請</button>
+
+                <button class="secondary" onclick="loadAdminOperationLogs()">📜 操作紀錄</button>
+
+            </div>
+
+            <p id="adminStatus" class="status-text"></p>
+
+            <div id="adminPermissionInfo"></div>
+
+
+
+            <div class="stat-grid">
+
+                <div class="stat-card"><p>Total</p><strong id="totalLaws">0</strong></div>
+
+                <div class="stat-card"><p>Verified</p><strong id="verifiedLaws">0</strong></div>
+
+                <div class="stat-card"><p>Pending</p><strong id="pendingLaws">0</strong></div>
+
+                <div class="stat-card"><p>Needs Review</p><strong id="reviewLaws">0</strong></div>
+
+                <div class="stat-card"><p>Outdated</p><strong id="outdatedLaws">0</strong></div>
+
+                <div class="stat-card"><p>No Embedding</p><strong id="missingEmbedding">0</strong></div>
+
+            </div>
+
+
+
+            <hr style="margin:18px 0;">
+
+            <h3>➕ 新增 / 編輯 / 驗證法規</h3>
+
+            <div class="grid-2">
+
+                <input id="newLawName" placeholder="法規名稱（如：勞動基準法）">
+
+                <input id="newLawCode" placeholder="法規代碼（如：N0030001）">
+
+                <input id="newArticleNumber" placeholder="條文編號（如：第24條）">
+
+                <input id="newLawTitle" placeholder="條文標題">
+
+                <input id="newLawSource" type="url" placeholder="https://law.moj.gov.tw/">
+
+                <input id="newLawDate" type="date">
+
+            </div>
+
+            <textarea id="newLawContent" placeholder="輸入完整法條內容"></textarea>
+
+            <div class="flex-row" style="margin-top:8px;">
+
+                <button class="secondary" onclick="previewNewLaw()">預覽</button>
+
+                <button onclick="saveNewLaw()">💾 儲存法規</button>
+
+            </div>
+
+            <div id="newLawPreview"></div>
+
+
+
+            <div class="grid-2" style="margin-top:16px;">
+
+                <div>
+
+                    <h4>📥 匯入 JSON 法規</h4>
+
+                    <input type="file" id="lawImportFile" accept=".json">
+
+                    <div class="flex-row" style="margin-top:8px;">
+
+                        <button class="secondary" onclick="previewLawImport()">預覽</button>
+
+                        <button onclick="confirmLawImport()">確認匯入</button>
+
+                        <button class="secondary" onclick="clearLawImport()">清除</button>
+
+                    </div>
+
+                    <p id="lawImportStatus" class="status-text"></p>
+
+                    <div id="lawImportPreview"></div>
+
+                </div>
+
+                <div>
+
+                    <h4>📚 版本比較 &amp; AI 摘要</h4>
+
+                    <input type="number" id="oldLawVersionId" placeholder="舊版本 ID">
+
+                    <input type="number" id="newLawVersionId" placeholder="新版本 ID">
+
+                    <div class="flex-row" style="margin-top:8px;">
+
+                        <button onclick="compareLawVersions()">比較版本</button>
+
+                        <button class="secondary" onclick="generateLawChangeSummary()">AI 摘要</button>
+
+                    </div>
+
+                    <div id="versionComparisonResult"></div>
+
+                    <div id="textDifferenceResult"></div>
+
+                    <div id="lawChangeSummaryResult" class="pre-wrap"></div>
+
+                </div>
+
+            </div>
+
+
+
+            <hr style="margin:18px 0;">
+
+            <h3>🔔 通知、監控、備份、錯誤、效能</h3>
+
+            <div class="flex-row">
+
+                <button class="secondary" onclick="loadNotifications()">法規通知 (<span id="unreadCount">0</span>)</button>
+
+                <button class="secondary" onclick="loadSystemNotifications()">系統通知</button>
+
+                <button class="secondary" onclick="loadPerformanceLogs()">效能紀錄</button>
+
+                <button class="secondary" onclick="loadSystemErrors()">錯誤紀錄</button>
+
+                <button class="secondary" onclick="loadBackupRecords()">備份紀錄</button>
+
+                <button class="secondary" onclick="loadSecurityEvents()">安全事件</button>
+
+                <button class="secondary" onclick="loadLoginSecurity()">異常登入</button>
+
+            </div>
+
+            <div id="adminDynamicOutput"></div>
+
+        </section>
+
+    </main>
+
+
+
+    <footer>
+
+        <p>AI Taiwan Study &amp; Career Mentor</p>
+
+        <p>陪伴每一位在台灣努力生活的留學生 🌿</p>
+
+    </footer>
+
+
+
+    <script>
+
+        
+
+
+
+const APP_CONFIG = {
+
+    SUPABASE_URL: "https://aidrtnqpkmrqddmgovtp.supabase.co",
+
+    SUPABASE_KEY: "sb_publishable_l2WCZWfjZzriTZ6-T7F8FQ_hppPl1cv",
+
+    PASSWORD_RESET_REDIRECT: window.location.origin
+
+};
+
+
+
+
+
+        const supabaseClient = window.supabase.createClient(
+
+            APP_CONFIG.SUPABASE_URL,
+
+            APP_CONFIG.SUPABASE_KEY
+
+        );
+
+
+
+        
+
+        let currentConversationId = null;
+
+        let currentLawId = null;
+
+        let lawDocuments = [];
+
+        let lawHistoryData = [];
+
+        let lawImportData = [];
+
+        let translationDirection = "vi-zh";
+
+
+
+        const lawKeywordDictionary = {
+
+            "lương": ["薪資", "工資"],
+
+            "tiền lương": ["薪資", "工資"],
+
+            "tăng ca": ["加班", "延長工作時間"],
+
+            "làm thêm": ["加班"],
+
+            "nghỉ phép": ["請假", "特別休假"],
+
+            "nghỉ lễ": ["國定假日", "休假"],
+
+            "bảo hiểm y tế": ["健康保險", "健保"],
+
+            "bảo hiểm lao động": ["勞工保險", "勞保"],
+
+            "giấy phép lao động": ["工作許可"],
+
+            "hợp đồng lao động": ["勞動契約"],
+
+            "sa thải": ["解僱", "資遣"],
+
+            "thử việc": ["試用期"]
+
+        };
+
+
+
+        const lawCategories = {
+
+            salary: ["薪資", "工資", "工資給付", "lương"],
+
+            overtime: ["加班", "工作時間", "延長工作時間", "tăng ca"],
+
+            leave: ["休假", "請假", "特別休假", "nghỉ phép"],
+
+            insurance: ["勞工保險", "健康保險", "健保", "bảo hiểm"],
+
+            contract: ["勞動契約", "契約", "hợp đồng"]
+
+        };
+
+
+
+        const categorizedFAQ = [
+
+            { category: "salary", question: "雇主可以隨意扣薪水嗎？", answer: "雇主不得違法扣減勞工工資，具體情況需要依照相關法規判斷。" },
+
+            { category: "salary", question: "工資應該如何計算？", answer: "工資計算方式需要依照工作約定及適用的勞動法規確認。" },
+
+            { category: "overtime", question: "加班一定有加班費嗎？", answer: "加班費應依照適用的勞動法規及實際工作情況計算。" },
+
+            { category: "leave", question: "生病可以請病假嗎？", answer: "勞工可以依照相關規定申請病假，並依規定提供必要資料。" },
+
+            { category: "student", question: "外籍學生可以在台灣打工嗎？", answer: "外籍學生工作前通常需要取得合法工作許可，並遵守相關規定。" }
+
+        ];
+
+
+
+        function scrollToId(id) {
+
+            const el = document.getElementById(id);
+
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+
+        }
+
+
+
+        function setAdminOut(title, htmlOrText, isHtml = false) {
+
+            const box = document.getElementById("adminDynamicOutput");
+
+            box.innerHTML = "";
+
+            const h = document.createElement("h4");
+
+            h.textContent = title;
+
+            const body = document.createElement("div");
+
+            body.className = "item-card";
+
+            if (isHtml) body.innerHTML = htmlOrText;
+
+            else body.textContent = htmlOrText;
+
+            box.append(h, body);
+
+        }
+
+
+
+       
+
+        function changeLanguage(lang) {
+
+            const dict = {
+
+                vi: { welcome: "Chào mừng bạn đến Đài Loan!", welcomeText: "Trợ lý thông minh hỗ trợ du học sinh tại Đài Loan.", services: "🌱 Dịch vụ của chúng tôi", chat: "🤖 Trợ lý AI thông minh", chatDescription: "Bạn có câu hỏi gì về cuộc sống tại Đài Loan?" },
+
+                zh: { welcome: "歡迎來到台灣！", welcomeText: "智慧助手，協助在台灣的留學生處理學習、工作與生活問題。", services: "🌱 我們的服務", chat: "🤖 AI 智慧助手", chatDescription: "你對在台灣的生活有什麼問題嗎？" },
+
+                en: { welcome: "Welcome to Taiwan!", welcomeText: "Your smart assistant for studying, working and living in Taiwan.", services: "🌱 Our Services", chat: "🤖 AI Assistant", chatDescription: "Do you have any questions about living in Taiwan?" }
+
+            };
+
+            const t = dict[lang] || dict.vi;
+
+            document.getElementById("welcomeTitle").textContent = t.welcome;
+
+            document.getElementById("welcomeText").textContent = t.welcomeText;
+
+            document.getElementById("servicesTitle").textContent = t.services;
+
+            document.getElementById("chatTitle").textContent = t.chat;
+
+            document.getElementById("chatDescription").textContent = t.chatDescription;
+
+        }
+
+
+
+        async function registerUser() {
+
+            const name = document.getElementById("registerName").value.trim();
+
+            const email = document.getElementById("authEmail").value.trim();
+
+            const password = document.getElementById("authPassword").value;
+
+            const msg = document.getElementById("authMessage");
+
+
+
+            if (!name || !email || password.length < 6) {
+
+                msg.textContent = "Vui lòng nhập đủ tên, email và mật khẩu (>= 6 ký tự).";
+
+                return;
+
+            }
+
+
+
+            const { data, error } = await supabaseClient.auth.signUp({ email, password });
+
+            if (error) { msg.textContent = "Đăng ký thất bại: " + error.message; return; }
+
+            if (data.user) {
+
+                await supabaseClient.from("profiles").upsert({ id: data.user.id, full_name: name, email });
+
+                await recordLoginActivity();
+
+            }
+
+            msg.textContent = "Đăng ký thành công!";
+
+        }
+
+
+
+        async function loginUser() {
+
+            const email = document.getElementById("authEmail").value.trim();
+
+            const password = document.getElementById("authPassword").value;
+
+            const msg = document.getElementById("authMessage");
+
+
+
+            if (!email || !password) { msg.textContent = "Vui lòng nhập email và mật khẩu."; return; }
+
+
+
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+            if (error) { msg.textContent = "Đăng nhập thất bại: " + error.message; return; }
+
+
+
+            msg.textContent = "Đăng nhập thành công!";
+
+            if (data.user) await recordLoginActivity();
+
+            await refreshUserState();
+
+        }
+
+
+
+        async function logoutUser() {
+
+            await supabaseClient.auth.signOut();
+
+            document.getElementById("adminMenuButton").style.display = "none";
+
+            document.getElementById("authMessage").textContent = "Đã đăng xuất.";
+
+            await checkAccountSecurity();
+
+        }
+
+
+
+        async function refreshUserState() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            await checkUserRole(user.id);
+
+            await loadUserCenter();
+
+            await loadUserStatistics();
+
+            await checkAccountSecurity();
+
+        }
+
+
+
+        async function checkUserRole(userId) {
+
+            const btn = document.getElementById("adminMenuButton");
+
+            if (!btn) return;
+
+            const { data } = await supabaseClient.from("user_roles").select("role").eq("user_id", userId).maybeSingle();
+
+            btn.style.display = data?.role === "admin" ? "inline-block" : "none";
+
+        }
+
+
+
+        
+
+        async function invokeAiChat(question) {
+
+            const { data, error } = await supabaseClient.functions.invoke("ai-chat", { body: { question } });
+
+            if (error) throw error;
+
+            if (data?.error) throw new Error(data.error);
+
+            return data;
+
+        }
+
+
+
+        function appendChatBubble(role, text) {
+
+            const chat = document.getElementById("chatMessages");
+
+            const wrap = document.createElement("div");
+
+            wrap.className = role === "user" ? "user-message" : "ai-message";
+
+            const bubble = document.createElement("div");
+
+            bubble.className = "message-content pre-wrap";
+
+            bubble.textContent = text;
+
+            wrap.appendChild(bubble);
+
+            chat.appendChild(wrap);
+
+            chat.scrollTop = chat.scrollHeight;
+
+            return bubble;
+
+        }
+
+
+
+        async function sendChatMessage() {
+
+            const input = document.getElementById("userQuestion");
+
+            const question = input.value.trim();
+
+            if (!question) return;
+
+
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) { alert("Vui lòng đăng nhập trước!"); return; }
+
+
+
+            appendChatBubble("user", question);
+
+            input.value = "";
+
+
+
+            await supabaseClient.from("chat_messages").insert({
+
+                user_id: user.id,
+
+                conversation_id: currentConversationId,
+
+                role: "user",
+
+                content: question
+
+            });
+
+
+
+            const aiBubble = appendChatBubble("assistant", "Đang suy nghĩ...");
+
+            try {
+
+                const data = await invokeAiChat(question);
+
+                aiBubble.textContent = data.answer || "Không có phản hồi.";
+
+
+
+                if (currentConversationId && data.title) {
+
+                    await supabaseClient.from("conversations").update({ title: data.title }).eq("id", currentConversationId);
+
+                    await loadConversations();
+
+                }
+
+
+
+                await supabaseClient.from("chat_messages").insert({
+
+                    user_id: user.id,
+
+                    conversation_id: currentConversationId,
+
+                    role: "assistant",
+
+                    content: aiBubble.textContent
+
+                });
+
+            } catch (err) {
+
+                aiBubble.textContent = "Lỗi AI: " + err.message;
+
+            }
+
+        }
+
+
+
+        async function newConversation() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) { alert("Vui lòng đăng nhập!"); return; }
+
+            const { data, error } = await supabaseClient.from("conversations")
+
+                .insert({ user_id: user.id, title: "Cuộc trò chuyện mới" }).select().single();
+
+            if (error) { alert(error.message); return; }
+
+            currentConversationId = data.id;
+
+            document.getElementById("chatMessages").innerHTML = "";
+
+            await loadConversations();
+
+        }
+
+
+
+        async function loadConversations() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            const { data } = await supabaseClient.from("conversations").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
+
+            const list = document.getElementById("conversationList");
+
+            list.innerHTML = "";
+
+            (data || []).forEach(item => {
+
+                const b = document.createElement("button");
+
+                b.className = "secondary";
+
+                b.textContent = item.title;
+
+                b.onclick = () => openConversation(item.id);
+
+                list.appendChild(b);
+
+            });
+
+        }
+
+
+
+        async function openConversation(id) {
+
+            currentConversationId = id;
+
+            const { data } = await supabaseClient.from("chat_messages").select("*").eq("conversation_id", id).order("created_at", { ascending: true });
+
+            const chat = document.getElementById("chatMessages");
+
+            chat.innerHTML = "";
+
+            (data || []).forEach(m => appendChatBubble(m.role, m.content));
+
+        }
+
+
+
+        async function loadChatHistory() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            const { data } = await supabaseClient.from("chat_messages").select("*").eq("user_id", user.id).order("created_at", { ascending: true });
+
+            const chat = document.getElementById("chatMessages");
+
+            chat.innerHTML = "";
+
+            (data || []).forEach(m => appendChatBubble(m.role, m.content));
+
+        }
+
+
+
+        
+
+        function switchLanguage() {
+
+            const s = document.getElementById("sourceLanguage");
+
+            const t = document.getElementById("targetLanguage");
+
+            if (translationDirection === "vi-zh") {
+
+                translationDirection = "zh-vi"; s.textContent = "繁體中文"; t.textContent = "越南語";
+
+            } else {
+
+                translationDirection = "vi-zh"; s.textContent = "越南語"; t.textContent = "繁體中文";
+
+            }
+
+        }
+
+
+
+        function clearTranslation() {
+
+            document.getElementById("translateInput").value = "";
+
+            document.getElementById("translateOutput").textContent = "翻譯結果將顯示在這裡。";
+
+        }
+
+
+
+        async function translateText() {
+
+            const text = document.getElementById("translateInput").value.trim();
+
+            const out = document.getElementById("translateOutput");
+
+            const style = document.getElementById("translationStyle").value;
+
+            if (!text) { out.textContent = "請先輸入要翻譯的內容。"; return; }
+
+            out.textContent = "AI 正在翻譯...";
+
+            try {
+
+                const { data, error } = await supabaseClient.functions.invoke("ai-translate", {
+
+                    body: { text, direction: translationDirection, style }
+
+                });
+
+                if (error) throw error;
+
+                out.textContent = data.translation || "無結果";
+
+            } catch (e) { out.textContent = "翻譯失敗：" + e.message; }
+
+        }
+
+
+
+        async function startInterview() {
+
+            const job = document.getElementById("jobPosition").value;
+
+            const box = document.getElementById("interviewQuestion");
+
+            box.textContent = "AI 正在準備面試問題...";
+
+            try {
+
+                const data = await invokeAiChat(`你是台灣面試官，針對「${job}」提出 1 個適合初學者的繁體中文面試問題並附越南語翻譯。`);
+
+                box.textContent = data.answer;
+
+            } catch (e) { box.textContent = "錯誤：" + e.message; }
+
+        }
+
+
+
+        async function checkInterviewAnswer() {
+
+            const q = document.getElementById("interviewQuestion").textContent;
+
+            const ans = document.getElementById("interviewAnswer").value.trim();
+
+            const fb = document.getElementById("interviewFeedback");
+
+            if (!ans) { fb.textContent = "請先輸入回答。"; return; }
+
+            fb.textContent = "AI 正在分析...";
+
+            try {
+
+                const data = await invokeAiChat(`面試問題：${q}\n回答：${ans}\n請用越南語指出文法錯誤、更自然的繁體中文說法與詞彙建議。`);
+
+                fb.textContent = data.answer;
+
+            } catch (e) { fb.textContent = "錯誤：" + e.message; }
+
+        }
+
+
+
+      
+
+        document.getElementById("contractFile").addEventListener("change", function () {
+
+            document.getElementById("fileName").textContent = this.files[0] ? "已選擇：" + this.files[0].name : "尚未選擇檔案";
+
+        });
+
+
+
+        async function uploadContract() {
+
+            const file = document.getElementById("contractFile").files[0];
+
+            const status = document.getElementById("contractFileStatus");
+
+            if (!file) { status.textContent = "請先選擇檔案。"; return; }
+
+            if (file.size > 10 * 1024 * 1024) { status.textContent = "檔案不能超過 10MB。"; return; }
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) { status.textContent = "請先登入。"; return; }
+
+            const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+            const path = `${user.id}/${Date.now()}_${safeName}`;
+
+            const { error } = await supabaseClient.storage.from("contracts").upload(path, file, { contentType: file.type, upsert: false });
+
+            status.textContent = error ? "上傳失敗：" + error.message : "上傳成功！";
+
+        }
+
+
+
+        async function readContractPDF() {
+
+            const file = document.getElementById("contractFile").files[0];
+
+            const status = document.getElementById("contractFileStatus");
+
+            if (!file || file.type !== "application/pdf") { status.textContent = "請選擇 PDF。"; return; }
+
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+            const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+
+            let text = "";
+
+            for (let i = 1; i <= pdf.numPages; i++) {
+
+                const page = await pdf.getPage(i);
+
+                const content = await page.getTextContent();
+
+                text += `\n--- 第 ${i} 頁 ---\n` + content.items.map(it => it.str || "").join(" ");
+
+            }
+
+            document.getElementById("contractText").value = text.trim();
+
+            status.textContent = `PDF 讀取成功（${pdf.numPages} 頁）。`;
+
+        }
+
+
+
+        async function readContractImage() {
+
+            const file = document.getElementById("contractFile").files[0];
+
+            const status = document.getElementById("contractFileStatus");
+
+            if (!file || !["image/png", "image/jpeg"].includes(file.type)) { status.textContent = "請選擇 PNG/JPG。"; return; }
+
+            status.textContent = "OCR 辨識中...";
+
+            const res = await Tesseract.recognize(file, "chi_tra+vie");
+
+            document.getElementById("contractText").value = res.data.text;
+
+            status.textContent = "OCR 辨識完成。";
+
+        }
+
+
+
+        async function analyzeContract() {
+
+            const contractText = document.getElementById("contractText").value.trim();
+
+            const out = document.getElementById("contractResult");
+
+            if (!contractText) { out.textContent = "請先輸入或讀取合約內容。"; return; }
+
+            out.textContent = "AI 分析中...";
+
+            try {
+
+                const { data, error } = await supabaseClient.functions.invoke("analyze-contract", { body: { contractText } });
+
+                if (error) throw error;
+
+                out.textContent = data.analysis || "無分析結果";
+
+            } catch (e) { out.textContent = "分析失敗：" + e.message; }
+
+        }
+
+
+
+        
+
+        function searchLaborLaw() {
+
+            const kw = document.getElementById("lawKeyword").value.trim();
+
+            const res = document.getElementById("lawResult");
+
+            if (!kw) { res.textContent = "請輸入關鍵字。"; return; }
+
+            res.innerHTML = `<p>關鍵字：${kw}</p><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=N0030001" target="_blank" rel="noopener noreferrer">查看《勞動基準法》</a>`;
+
+        }
+
+
+
+        function filterFAQ(cat) {
+
+            const box = document.getElementById("faqContainer");
+
+            const rows = cat === "all" ? categorizedFAQ : categorizedFAQ.filter(x => x.category === cat);
+
+            box.innerHTML = rows.map(x => `<div class="item-card"><h4>${x.question}</h4><p>${x.answer}</p></div>`).join("");
+
+        }
+
+
+
+        async function searchLawMultilingual() {
+
+            const kw = document.getElementById("lawSearchInput").value.trim();
+
+            const box = document.getElementById("lawSearchResult");
+
+            if (!kw) { box.textContent = "請輸入關鍵字"; return; }
+
+            box.textContent = "搜尋中...";
+
+            const words = [kw, ...(lawKeywordDictionary[kw.toLowerCase()] || [])];
+
+            let all = [];
+
+            for (const w of words) {
+
+                const { data } = await supabaseClient.rpc("search_laws", { search_keyword: w });
+
+                if (data) all = all.concat(data);
+
+            }
+
+            const unique = Array.from(new Map(all.map(i => [i.id, i])).values());
+
+            box.innerHTML = unique.length ? unique.map(l => `<div class="item-card"><h4>${l.law_name} ${l.article_number}</h4><p>${l.content}</p></div>`).join("") : "找不到資料";
+
+        }
+
+
+
+        async function loadLawDocuments() {
+
+            const { data } = await supabaseClient.from("law_documents").select("*").limit(200);
+
+            lawDocuments = data || [];
+
+            filterLawCategory();
+
+        }
+
+
+
+        function filterLawCategory() {
+
+            const cat = document.getElementById("lawCategory").value;
+
+            const box = document.getElementById("categoryResult");
+
+            if (!lawDocuments.length) { box.textContent = "請先點擊「Tải dữ liệu luật」。"; return; }
+
+            const kws = lawCategories[cat] || [];
+
+            const rows = cat === "all" ? lawDocuments : lawDocuments.filter(l => {
+
+                const txt = `${l.law_name} ${l.article_number} ${l.title || ""} ${l.content}`.toLowerCase();
+
+                return kws.some(k => txt.includes(k.toLowerCase()));
+
+            });
+
+            box.innerHTML = "";
+
+            rows.forEach(l => {
+
+                const d = document.createElement("div");
+
+                d.className = "item-card";
+
+                d.innerHTML = `<h4>${l.law_name} ${l.article_number}</h4><p>${l.content}</p>`;
+
+                const btn = document.createElement("button");
+
+                btn.textContent = "查看詳細內容";
+
+                btn.onclick = () => showLawDetail(l.id);
+
+                d.appendChild(btn);
+
+                box.appendChild(d);
+
+            });
+
+        }
+
+
+
+        function showLawDetail(id) {
+
+            const law = lawDocuments.find(x => String(x.id) === String(id));
+
+            if (!law) return;
+
+            currentLawId = law.id;
+
+            document.getElementById("detailLawName").textContent = law.law_name || "";
+
+            document.getElementById("detailArticleNumber").textContent = law.article_number || "";
+
+            document.getElementById("detailTitle").textContent = law.title || "";
+
+            document.getElementById("detailLawContent").textContent = law.content || "";
+
+            document.getElementById("detailEffectiveDate").textContent = law.effective_date || "無";
+
+            document.getElementById("detailVerifiedDate").textContent = law.last_verified_at ? new Date(law.last_verified_at).toLocaleString() : "未驗證";
+
+            const src = document.getElementById("detailSourceUrl");
+
+            if (law.source_url && /^https:\/\/law\.moj\.gov\.tw\//i.test(law.source_url)) {
+
+                src.href = law.source_url; src.style.display = "inline";
+
+            } else src.style.display = "none";
+
+            document.getElementById("law-detail-section").style.display = "block";
+
+        }
+
+
+
+        function closeLawDetail() { document.getElementById("law-detail-section").style.display = "none"; }
+
+
+
+        async function saveCurrentLaw() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user || !currentLawId) return alert("請先登入並選擇法規");
+
+            const { error } = await supabaseClient.from("saved_laws").insert({ user_id: user.id, law_id: currentLawId });
+
+            alert(error?.code === "23505" ? "已收藏" : error ? error.message : "收藏成功！");
+
+        }
+
+
+
+        function getCurrentLawText() {
+
+            const law = lawDocuments.find(x => String(x.id) === String(currentLawId));
+
+            return law ? `${law.law_name} ${law.article_number}\n${law.content}` : "";
+
+        }
+
+
+
+        async function copyCurrentLaw() {
+
+            const txt = getCurrentLawText();
+
+            if (!txt) return;
+
+            await navigator.clipboard.writeText(txt);
+
+            document.getElementById("shareLawStatus").textContent = "已複製";
+
+        }
+
+
+
+        async function shareCurrentLaw() {
+
+            const txt = getCurrentLawText();
+
+            if (!txt) return;
+
+            if (navigator.share) await navigator.share({ text: txt });
+
+            else await copyCurrentLaw();
+
+        }
+
+
+
+        async function askLawAI() {
+
+            const question = document.getElementById("lawQuestion").value.trim();
+
+            if (!question) return;
+
+            document.getElementById("lawAIResult").textContent = "查詢中...";
+
+            const { data, error } = await supabaseClient.functions.invoke("ask-law", { body: { question } });
+
+            if (error) { document.getElementById("lawAIResult").textContent = error.message; return; }
+
+            document.getElementById("lawAIResult").textContent = data.answer || "";
+
+            document.getElementById("lawSourceList").innerHTML = (data.sources || []).map(s =>
+
+                `<div class="item-card"><strong>${s.law_name} ${s.article_number}</strong> — <a href="${s.source_url}" target="_blank" rel="noopener noreferrer">官方法規</a></div>`
+
+            ).join("");
+
+        }
+
+
+
+        async function askLawRAG() {
+
+            const question = document.getElementById("lawQuestion").value.trim();
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!question || !user) return alert("請登入並輸入問題");
+
+            const { data, error } = await supabaseClient.functions.invoke("ask-law-rag", { body: { question } });
+
+            if (error) return alert(error.message);
+
+            document.getElementById("lawAIResult").textContent = data.answer || "";
+
+            await supabaseClient.from("law_consultations").insert({ user_id: user.id, question, answer: data.answer, sources: data.sources });
+
+            await loadLawHistory();
+
+        }
+
+
+
+        async function loadLawHistory() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            const { data } = await supabaseClient.from("law_consultations").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100);
+
+            lawHistoryData = data || [];
+
+            renderLawHistory(lawHistoryData);
+
+        }
+
+
+
+        function searchLawHistory() {
+
+            const kw = document.getElementById("historySearch").value.trim().toLowerCase();
+
+            renderLawHistory(lawHistoryData.filter(x => x.question.toLowerCase().includes(kw) || x.answer.toLowerCase().includes(kw)));
+
+        }
+
+
+
+        function renderLawHistory(rows) {
+
+            const box = document.getElementById("lawHistoryList");
+
+            box.innerHTML = rows.length ? rows.map(r => `<div class="item-card"><strong>${r.question}</strong><p class="pre-wrap">${r.answer}</p></div>`).join("") : "尚無紀錄";
+
+        }
+
+
+
+      
+
+        async function loadUserCenter() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            document.getElementById("profileEmail").textContent = user.email || "";
+
+            const { data } = await supabaseClient.from("profiles").select("full_name").eq("id", user.id).maybeSingle();
+
+            document.getElementById("profileName").textContent = data?.full_name || user.user_metadata?.full_name || "使用者";
+
+        }
+
+
+
+        async function updateUserProfile() {
+
+            const name = document.getElementById("editProfileName").value.trim();
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user || !name) return;
+
+            await supabaseClient.from("profiles").upsert({ id: user.id, full_name: name, email: user.email });
+
+            await supabaseClient.auth.updateUser({ data: { full_name: name } });
+
+            document.getElementById("profileName").textContent = name;
+
+            document.getElementById("editProfileStatus").textContent = "已更新";
+
+        }
+
+
+
+        async function loadUserStatistics() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            const [{ count: saved }, { count: search }, { count: consult }] = await Promise.all([
+
+                supabaseClient.from("saved_laws").select("*", { count: "exact", head: true }).eq("user_id", user.id),
+
+                supabaseClient.from("law_search_history").select("*", { count: "exact", head: true }).eq("user_id", user.id),
+
+                supabaseClient.from("law_consultations").select("*", { count: "exact", head: true }).eq("user_id", user.id)
+
+            ]);
+
+            document.getElementById("savedLawCount").textContent = saved ?? 0;
+
+            document.getElementById("searchHistoryCount").textContent = search ?? 0;
+
+            document.getElementById("consultationCount").textContent = consult ?? 0;
+
+        }
+
+
+
+        async function loadSavedLaws() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            const { data } = await supabaseClient.from("saved_laws").select("id, law_documents(id, law_name, article_number, title)").eq("user_id", user.id);
+
+            document.getElementById("savedLawList").innerHTML = (data || []).map(x => `<div class="item-card">${x.law_documents?.law_name || ""} ${x.law_documents?.article_number || ""}</div>`).join("");
+
+        }
+
+
+
+        async function loadLawSearchHistory() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            const { data } = await supabaseClient.from("law_search_history").select("*").eq("user_id", user.id).order("searched_at", { ascending: false }).limit(30);
+
+            document.getElementById("lawSearchHistoryList").innerHTML = (data || []).map(x => `<div class="item-card">🔍 ${x.keyword}</div>`).join("");
+
+        }
+
+
+
+        async function recordLoginActivity() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            await supabaseClient.from("login_activity").insert({ user_id: user.id, event_type: "login", device_info: navigator.userAgent });
+
+        }
+
+
+
+        async function loadLoginHistory() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            const { data } = await supabaseClient.from("login_activity").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(30);
+
+            document.getElementById("loginHistoryList").innerHTML = (data || []).map(x => `<div class="item-card">${new Date(x.created_at).toLocaleString()} — ${x.device_info || ""}</div>`).join("");
+
+        }
+
+
+
+        async function deleteLoginHistory() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user || !confirm("確定刪除登入紀錄？")) return;
+
+            await supabaseClient.from("login_activity").delete().eq("user_id", user.id);
+
+            document.getElementById("loginHistoryList").innerHTML = "";
+
+        }
+
+
+
+        async function checkAccountSecurity() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            document.getElementById("accountLoginStatus").textContent = user ? "已登入" : "未登入";
+
+            document.getElementById("securityEmail").textContent = user?.email || "-";
+
+        }
+
+
+
+        async function logoutCurrentDevice() { await supabaseClient.auth.signOut({ scope: "local" }); location.reload(); }
+
+        async function logoutAllDevices() { await supabaseClient.auth.signOut({ scope: "global" }); location.reload(); }
+
+
+
+        async function changeUserPassword() {
+
+            const p1 = document.getElementById("newPassword").value;
+
+            const p2 = document.getElementById("confirmPassword").value;
+
+            const st = document.getElementById("passwordStatus");
+
+            if (p1.length < 8 || p1 !== p2) { st.textContent = "密碼需至少 8 字元且兩次一致。"; return; }
+
+            const { error } = await supabaseClient.auth.updateUser({ password: p1 });
+
+            st.textContent = error ? error.message : "密碼已更新！";
+
+        }
+
+
+
+        async function sendResetEmail() {
+
+            const email = document.getElementById("forgotPasswordEmail").value.trim();
+
+            const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: APP_CONFIG.PASSWORD_RESET_REDIRECT });
+
+            document.getElementById("forgotPasswordStatus").textContent = error ? error.message : "已寄出重設信。";
+
+        }
+
+
+
+        async function saveResetPassword() {
+
+            const p1 = document.getElementById("resetNewPassword").value;
+
+            const p2 = document.getElementById("resetConfirmPassword").value;
+
+            if (p1.length < 8 || p1 !== p2) return alert("密碼不符");
+
+            const { error } = await supabaseClient.auth.updateUser({ password: p1 });
+
+            document.getElementById("resetPasswordStatus").textContent = error ? error.message : "重設成功！";
+
+        }
+
+
+
+        async function submitDeactivationRequest() {
+
+            const reason = document.getElementById("deactivationReason").value;
+
+            const details = document.getElementById("deactivationDetails").value.trim();
+
+            if (!reason || !document.getElementById("deactivationConfirm").checked) return;
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return alert("請先登入");
+
+            const { error } = await supabaseClient.from("account_deactivation_requests").insert({ user_id: user.id, reason: details ? `${reason}：${details}` : reason });
+
+            document.getElementById("deactivationStatus").textContent = error ? error.message : "已提交停用申請。";
+
+        }
+
+
+
+        async function submitAccountDeletion() {
+
+            const reason = document.getElementById("deletionReason").value;
+
+            const details = document.getElementById("deletionDetails").value.trim();
+
+            if (!reason || !document.getElementById("deletionConfirm").checked) return;
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return alert("請先登入");
+
+            const { error } = await supabaseClient.from("account_deletion_requests").insert({ user_id: user.id, reason: details ? `${reason}：${details}` : reason });
+
+            document.getElementById("deletionStatus").textContent = error ? error.message : "已提交刪除申請。";
+
+        }
+
+
+
+        async function loadDeletionStatus() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            const { data } = await supabaseClient.from("account_deletion_requests").select("*").eq("user_id", user.id).order("requested_at", { ascending: false });
+
+            document.getElementById("deletionStatusList").innerHTML = (data || []).map(x => `<div class="item-card">#${x.id} — ${x.status} — ${x.reason || ""}</div>`).join("");
+
+        }
+
+
+
+        
+
+        async function requireSuperAdmin() {
+
+            const { data, error } = await supabaseClient.rpc("is_super_admin");
+
+            return !error && Boolean(data);
+
+        }
+
+
+
+        async function loadLawAdminDashboard() {
+
+            const { data, error } = await supabaseClient.from("law_documents").select("verification_status, embedding");
+
+            if (error) { document.getElementById("adminStatus").textContent = error.message; return; }
+
+            document.getElementById("totalLaws").textContent = data.length;
+
+            document.getElementById("verifiedLaws").textContent = data.filter(x => x.verification_status === "verified").length;
+
+            document.getElementById("pendingLaws").textContent = data.filter(x => x.verification_status === "pending").length;
+
+            document.getElementById("reviewLaws").textContent = data.filter(x => x.verification_status === "needs_review").length;
+
+            document.getElementById("outdatedLaws").textContent = data.filter(x => x.verification_status === "outdated").length;
+
+            document.getElementById("missingEmbedding").textContent = data.filter(x => x.embedding === null).length;
+
+            document.getElementById("adminStatus").textContent = "已更新";
+
+        }
+
+
+
+        function previewNewLaw() {
+
+            const name = document.getElementById("newLawName").value.trim();
+
+            const art = document.getElementById("newArticleNumber").value.trim();
+
+            const content = document.getElementById("newLawContent").value.trim();
+
+            if (!name || !art || !content) return alert("請填寫必要欄位");
+
+            document.getElementById("newLawPreview").innerHTML = `<div class="item-card"><h4>${name} ${art}</h4><p class="pre-wrap">${content}</p></div>`;
+
+        }
+
+
+
+        async function saveNewLaw() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return alert("請先登入");
+
+            const payload = {
+
+                law_name: document.getElementById("newLawName").value.trim(),
+
+                law_code: document.getElementById("newLawCode").value.trim(),
+
+                article_number: document.getElementById("newArticleNumber").value.trim(),
+
+                title: document.getElementById("newLawTitle").value.trim(),
+
+                content: document.getElementById("newLawContent").value.trim(),
+
+                source_url: document.getElementById("newLawSource").value.trim(),
+
+                effective_date: document.getElementById("newLawDate").value || null,
+
+                verification_status: "pending",
+
+                is_current: false
+
+            };
+
+            const { error } = await supabaseClient.from("law_documents").insert(payload);
+
+            alert(error ? error.message : "新增成功！");
+
+        }
+
+
+
+        function previewLawImport() {
+
+            const file = document.getElementById("lawImportFile").files[0];
+
+            if (!file) return;
+
+            const reader = new FileReader();
+
+            reader.onload = e => {
+
+                lawImportData = JSON.parse(e.target.result);
+
+                document.getElementById("lawImportStatus").textContent = `已讀取 ${lawImportData.length} 筆`;
+
+                document.getElementById("lawImportPreview").innerHTML = lawImportData.slice(0, 5).map(x => `<div class="item-card">${x.law_name || ""} ${x.article_number || ""}</div>`).join("");
+
+            };
+
+            reader.readAsText(file, "UTF-8");
+
+        }
+
+
+
+        function clearLawImport() { lawImportData = []; document.getElementById("lawImportPreview").innerHTML = ""; }
+
+
+
+        async function confirmLawImport() {
+
+            if (!lawImportData.length) return;
+
+            const { data, error } = await supabaseClient.functions.invoke("import-law-articles", { body: { articles: lawImportData } });
+
+            document.getElementById("lawImportStatus").textContent = error ? error.message : JSON.stringify(data);
+
+        }
+
+
+
+        async function compareLawVersions() {
+
+            const oldId = document.getElementById("oldLawVersionId").value;
+
+            const newId = document.getElementById("newLawVersionId").value;
+
+            const { data } = await supabaseClient.from("law_documents").select("id, content").in("id", [oldId, newId]);
+
+            const oldLaw = data?.find(x => String(x.id) === String(oldId));
+
+            const newLaw = data?.find(x => String(x.id) === String(newId));
+
+            if (!oldLaw || !newLaw) return alert("找不到版本");
+
+            const oldSet = new Set(oldLaw.content.split(/\s+/));
+
+            const newSet = new Set(newLaw.content.split(/\s+/));
+
+            document.getElementById("textDifferenceResult").innerHTML =
+
+                `<div class="item-card"><strong>舊：</strong>${oldLaw.content.split(/\s+/).map(w => newSet.has(w) ? w : `<span class="diff-removed">${w}</span>`).join(" ")}</div>` +
+
+                `<div class="item-card"><strong>新：</strong>${newLaw.content.split(/\s+/).map(w => oldSet.has(w) ? w : `<span class="diff-added">${w}</span>`).join(" ")}</div>`;
+
+        }
+
+
+
+        async function generateLawChangeSummary() {
+
+            const oldId = document.getElementById("oldLawVersionId").value;
+
+            const newId = document.getElementById("newLawVersionId").value;
+
+            const { data } = await supabaseClient.from("law_documents").select("id, content").in("id", [oldId, newId]);
+
+            const oldLaw = data?.find(x => String(x.id) === String(oldId));
+
+            const newLaw = data?.find(x => String(x.id) === String(newId));
+
+            if (!oldLaw || !newLaw) return;
+
+            const res = await invokeAiChat(`So sánh 2 phiên bản luật (Việt & Trung phồn thể):\nCŨ:\n${oldLaw.content}\nMỚI:\n${newLaw.content}`);
+
+            document.getElementById("lawChangeSummaryResult").textContent = res.answer;
+
+        }
+
+
+
+        async function loadNotifications() {
+
+            const { data } = await supabaseClient.from("law_change_notifications").select("*").order("created_at", { ascending: false }).limit(30);
+
+            document.getElementById("unreadCount").textContent = (data || []).filter(x => !x.is_read).length;
+
+            setAdminOut("法規通知", (data || []).map(x => `<p><strong>${x.title}</strong>: ${x.message}</p>`).join(""), true);
+
+        }
+
+
+
+        async function loadLawUpdateDashboard() { await loadLawAdminDashboard(); }
+
+        async function loadLawMonitoring() {
+
+            const { data } = await supabaseClient.from("law_documents").select("id, law_name, article_number, verification_status").limit(30);
+
+            setAdminOut("法規監控", (data || []).map(x => `<p>${x.law_name} ${x.article_number} — ${x.verification_status}</p>`).join(""), true);
+
+        }
+
+        async function loadSyncLogs() {
+
+            const { data } = await supabaseClient.from("law_sync_logs").select("*").order("started_at", { ascending: false }).limit(20);
+
+            setAdminOut("同步紀錄", (data || []).map(x => `<p>${x.source_name}: ${x.sync_status}</p>`).join(""), true);
+
+        }
+
+        async function loadVerificationHistory() {
+
+            const { data } = await supabaseClient.from("law_verification_logs").select("*").order("action_time", { ascending: false }).limit(20);
+
+            setAdminOut("驗證紀錄", (data || []).map(x => `<p>Law #${x.law_id}: ${x.old_status} → ${x.new_status}</p>`).join(""), true);
+
+        }
+
+        async function checkMyPermission() {
+
+            const { data: { user } } = await supabaseClient.auth.getUser();
+
+            if (!user) return;
+
+            const { data } = await supabaseClient.from("admin_role_levels").select("role_level").eq("user_id", user.id).maybeSingle();
+
+            document.getElementById("adminPermissionInfo").innerHTML = `<div class="item-card">權限：${data?.role_level || "一般使用者"}</div>`;
+
+        }
+
+        async function loadAdminRoles() {
+
+            if (!(await requireSuperAdmin())) return setAdminOut("管理員列表", "需要 super_admin 權限");
+
+            const { data } = await supabaseClient.from("admin_role_levels").select("user_id, role_level");
+
+            setAdminOut("管理員列表", (data || []).map(x => `<p>${x.user_id} — ${x.role_level}</p>`).join(""), true);
+
+        }
+
+        async function loadAccountRequests() {
+
+            const [{ data: d1 }, { data: d2 }] = await Promise.all([
+
+                supabaseClient.from("account_deactivation_requests").select("*").limit(20),
+
+                supabaseClient.from("account_deletion_requests").select("*").limit(20)
+
+            ]);
+
+            setAdminOut("帳號申請", `停用: ${(d1 || []).length} | 刪除: ${(d2 || []).length}`);
+
+        }
+
+        async function loadAdminOperationLogs() {
+
+            const { data } = await supabaseClient.from("admin_operation_logs").select("*").order("action_time", { ascending: false }).limit(20);
+
+            setAdminOut("操作紀錄", (data || []).map(x => `<p>${x.request_type}: ${x.old_status} → ${x.new_status}</p>`).join(""), true);
+
+        }
+
+        async function loadSystemNotifications() {
+
+            if (!(await requireSuperAdmin())) return setAdminOut("系統通知", "需要 super_admin 權限");
+
+            const { data } = await supabaseClient.from("system_notifications").select("*").order("created_at", { ascending: false }).limit(20);
+
+            setAdminOut("系統通知", (data || []).map(x => `<p><strong>${x.title}</strong> (${x.severity})</p>`).join(""), true);
+
+        }
+
+        async function loadPerformanceLogs() {
+
+            if (!(await requireSuperAdmin())) return setAdminOut("效能紀錄", "需要 super_admin 權限");
+
+            const { data } = await supabaseClient.from("performance_logs").select("*").order("created_at", { ascending: false }).limit(20);
+
+            setAdminOut("效能紀錄", (data || []).map(x => `<p>${x.service_name}: ${x.response_time_ms} ms</p>`).join(""), true);
+
+        }
+
+        async function loadSystemErrors() {
+
+            if (!(await requireSuperAdmin())) return setAdminOut("錯誤紀錄", "需要 super_admin 權限");
+
+            const { data } = await supabaseClient.from("system_error_logs").select("*").order("created_at", { ascending: false }).limit(20);
+
+            setAdminOut("錯誤紀錄", (data || []).map(x => `<p>${x.error_type}: ${x.error_message}</p>`).join(""), true);
+
+        }
+
+        async function loadBackupRecords() {
+
+            if (!(await requireSuperAdmin())) return setAdminOut("備份紀錄", "需要 super_admin 權限");
+
+            const { data } = await supabaseClient.from("backup_records").select("*").order("created_at", { ascending: false }).limit(20);
+
+            setAdminOut("備份紀錄", (data || []).map(x => `<p>${x.backup_name} — ${x.backup_status}</p>`).join(""), true);
+
+        }
+
+        async function loadSecurityEvents() {
+
+            if (!(await requireSuperAdmin())) return setAdminOut("安全事件", "需要 super_admin 權限");
+
+            const { data } = await supabaseClient.from("security_events").select("*").order("created_at", { ascending: false }).limit(20);
+
+            setAdminOut("安全事件", (data || []).map(x => `<p>${x.event_type} (${x.severity})</p>`).join(""), true);
+
+        }
+
+        async function loadLoginSecurity() {
+
+            if (!(await requireSuperAdmin())) return setAdminOut("異常登入", "需要 super_admin 權限");
+
+            const { data } = await supabaseClient.from("login_failure_events").select("*").order("created_at", { ascending: false }).limit(20);
+
+            setAdminOut("異常登入", (data || []).map(x => `<p>${x.email_hash || "unknown"}</p>`).join(""), true);
+
+        }
+
+
+
+        supabaseClient.auth.onAuthStateChange((event) => {
+
+            if (event === "PASSWORD_RECOVERY") {
+
+                document.getElementById("reset-new-password-section").style.display = "block";
+
+                scrollToId("reset-new-password-section");
+
+            }
+
+        });
+
+
+
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            filterFAQ("all");
+
+            await checkAccountSecurity();
+
+            await refreshUserState();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
