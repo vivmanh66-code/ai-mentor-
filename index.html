@@ -1534,7 +1534,7 @@ const APP_CONFIG = {
 
         async function invokeAiChat(question) {
 
-            const { data, error } = await supabaseClient.functions.invoke("ai-chat", { body: { question } });
+            const { data, error } = await supabaseClient.functions.invoke("ai_chat", { body: { question } });
 
             if (error) throw error;
 
